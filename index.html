@@ -1159,7 +1159,9 @@ async function loadMsg() {
       c.appendChild(el("label", "msglbl", 'Wiadomość do potaniałych „dziś"')); c.appendChild(dDzis);
       c.appendChild(el("label", "msglbl", 'Wiadomość do potaniałych „jutro"')); c.appendChild(dJutro);
       const dRem = el("textarea", "msgta"); dRem.value = t.reminderMsg || ""; dRem.placeholder = 'Przypomnienie, gdy już pisaliśmy — np. Dzień dobry, wracam z zapytaniem o telefon. Oferta {OFFER} zł nadal aktualna. Puste = bot nie wysyła przypomnienia.';
-      c.appendChild(el("label", "msglbl", 'Przypomnienie o ofercie')); c.appendChild(dRem);
+      c.appendChild(el("label", "msglbl", 'Przypomnienie o ofercie ({OFFER_PLUS} = nasza ostatnia kwota z czatu + 100 zł)')); c.appendChild(dRem);
+      const dRemAlt = el("textarea", "msgta"); dRemAlt.value = t.reminderMsgAlt || ""; dRemAlt.placeholder = 'Wysyłana zamiast przypomnienia, gdy w naszej wiadomości nie ma kwoty albo kwota + 100 zł przekracza cenę ogłoszenia. Puste = wtedy nic nie wysyłamy.';
+      c.appendChild(el("label", "msglbl", 'Przypomnienie zastępcze')); c.appendChild(dRemAlt);
 
       const payload = () => ({
         msgDzis: dzis.value, msgJutro: jutro.value,
@@ -1169,6 +1171,7 @@ async function loadMsg() {
         agedMsgDzis: aDzis.value, agedMsgJutro: aJutro.value,
         dropMsgDzis: dDzis.value, dropMsgJutro: dJutro.value,
         reminderMsg: dRem.value,
+        reminderMsgAlt: dRemAlt.value,
         notifyMode: notifySel.value,
         notifyMarginZl: parseInt(notifyMargin.value, 10) || 0,
       });
